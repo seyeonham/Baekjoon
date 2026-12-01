@@ -3,28 +3,19 @@ import java.util.*;
 class Solution {
     
     public int[] solution(int brown, int yellow) {
-        List<Integer> list = divisors(yellow);
+        int total = brown + yellow;
         
-        for (int h : list) {
-            int w = yellow / h;
-            int count = w * 2 + h * 2 + 4;
-            
-            if (brown == count) {
-                return new int[]{w + 2, h + 2};
+        for (int h = 3; h * h  <= total; h++) {
+            if (total % h == 0) {
+                int w = total / h;
+                if ((w - 2) * (h - 2) == yellow) {
+                    return new int[]{w, h};
+                }
             }
         }
-        return new int[2];
+        
+        return new int[]{};
     }
     
-    private static List<Integer> divisors(int num) {
-        List<Integer> list = new ArrayList<>();
-
-        for (int i = 1; i <= num; i++) {
-            if (num % i == 0) {
-                list.add(i);
-            }
-        }
-
-        return list;
-    }
+    
 }
